@@ -3,40 +3,34 @@ package kg.isagulova.to_do_app.controller;
 import kg.isagulova.to_do_app.entity.Todo;
 import kg.isagulova.to_do_app.service.TodoService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-@Controller
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/todos")
 @RequiredArgsConstructor
 public class TodoController {
 
     private final TodoService todoService;
 
-    @GetMapping("/")
-    public String index(Model model) {
-        model.addAttribute("todos", todoService.getAll());
-        model.addAttribute("newTodo", new Todo());
-        return "index";
+    @GetMapping
+    public List<Todo> getTodos() {
+        return todoService.getTodos();
     }
 
-    @PostMapping("/add")
-    public String add(@ModelAttribute Todo todo) {
-        todoService.create(todo);
-        return "redirect:/";
+    @PostMapping
+    public Todo createTodo(@RequestBody Todo todo) {
+        return todoService.createTodo(todo);
     }
 
-    @PostMapping("/update/{id}")
-    public String update(@PathVariable Long id) {
-        Todo todo = todoService.getById(id);
-        todo.setCompleted(!todo.isCompleted());
-        todoService.update(id, todo);
-        return "redirect:/";
+    @PutMapping("/{id}")
+    public Todo updateTodo(@PathVariable Long id, @RequestBody Todo todo) {
+        return todoService.updateTodo(id, todo);
     }
 
-    @PostMapping("/delete/{id}")
-    public String delete(@PathVariable Long id) {
-        todoService.delete(id);
-        return "redirect:/";
+    @DeleteMapping("/{id}")
+    public void deleteTodo(@PathVariable Long id) {
+        todoService.deleteTodo(id);
     }
 }

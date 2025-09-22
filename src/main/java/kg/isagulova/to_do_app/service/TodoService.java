@@ -10,28 +10,41 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class TodoService {
+
     private final TodoRepository todoRepository;
+    private final AuthUtil authUtil;
 
-    public List<Todo> getAll() {
-        return todoRepository.findAll();
+    public List<Todo> getTodos() {
+        return todoRepository.findByUser(authUtil.getCurrentUser());
     }
 
-    public Todo getById(Long id) {
-        return todoRepository.findById(id).orElseThrow();
-    }
-
-    public Todo create(Todo todo) {
+    public Todo createTodo(Todo todo) {
+        todo.setUser(authUtil.getCurrentUser());
         return todoRepository.save(todo);
     }
 
-    public Todo update(Long id, Todo todoDetails) {
-        Todo todo = getById(id);
-        todo.setTitle(todoDetails.getTitle());
-        todo.setCompleted(todoDetails.isCompleted());
+    public Todo updateTodo(Long id, Todo updatedTodo) {
+        Todo todo = todoRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Todo не найден"));
+
+        if (!todo.getUser().equals(authUtil.getCurrentUser())) {
+            throw new RuntimeException("Нет доступа к этой задаче");
+        }
+
+        todo.setTitle(updatedTodo.getTitle());
+        todo.setDescription(updatedTodo.getDescription());
+        todo.setCompleted(updatedTodo.isCompleted());
         return todoRepository.save(todo);
     }
 
-    public void delete(Long id) {
-        todoRepository.deleteById(id);
+    public void deleteTodo(Long id) {
+        Todo todo = todoRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Todo не найден"));
+
+        if (!todo.getUser().equals(authUtil.getCurrentUser())) {
+            throw new RuntimeException("Нет доступа к этой задаче");
+        }
+
+        todoRepository.delete(todo);
     }
 }
