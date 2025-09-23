@@ -1,4 +1,3 @@
-
 package kg.isagulova.to_do_app.security;
 
 import jakarta.servlet.FilterChain;
@@ -14,6 +13,16 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+
+ /*
+ JwtAuthenticationFilter — фильтр Spring Security, который выполняется один раз на каждый HTTP-запрос.
+ Его задача:
+ 1. Извлечь JWT-токен из заголовка Authorization (формат: "Bearer <token>").
+ 2. Проверить валидность токена через JwtService.
+ 3. Если токен валиден, загрузить пользователя через MyUserDetailsService и создать объект Authentication.
+ 4. Поместить Authentication в SecurityContext, чтобы Spring Security знал, что пользователь аутентифицирован.
+ 5. Передать управление дальше по цепочке фильтров.
+ */
 
 @Component
 @RequiredArgsConstructor

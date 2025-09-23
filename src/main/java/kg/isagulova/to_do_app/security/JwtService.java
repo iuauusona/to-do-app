@@ -1,4 +1,3 @@
-
 package kg.isagulova.to_do_app.security;
 
 import io.jsonwebtoken.*;
@@ -7,6 +6,16 @@ import org.springframework.stereotype.Service;
 
 import java.security.Key;
 import java.util.Date;
+
+/*
+JwtService — сервис для работы с JWT-токенами.
+ Основные функции:
+ 1. generateToken(String email) — создаёт JWT-токен с указанным email в качестве субъекта,
+    с временем жизни 24 часа и подписью на основе секретного ключа.
+ 2. validateToken(String token) — проверяет валидность токена (подпись и корректность формата).
+ 3. extractEmail(String token) — извлекает email (subject) пользователя из токена.
+ Используется JwtAuthenticationFilter для аутентификации пользователей через JWT.
+*/
 
 @Service
 public class JwtService {

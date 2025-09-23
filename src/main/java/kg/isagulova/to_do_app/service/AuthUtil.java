@@ -1,4 +1,3 @@
-
 package kg.isagulova.to_do_app.service;
 
 import kg.isagulova.to_do_app.entity.User;
@@ -7,6 +6,22 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+
+/*
+AuthUtil — сервисный класс для работы с текущим аутентифицированным пользователем.
+
+Методы и назначение:
+
+1. getCurrentUser()
+   - Получает объект Authentication из SecurityContext (Spring Security).
+   - Извлекает email пользователя из JWT (через auth.getName()).
+   - Ищет пользователя в базе данных по email через UserRepository.
+   - Если пользователь найден, возвращает объект User.
+   - Если не найден, выбрасывает RuntimeException с сообщением "Пользователь не найден".
+
+Используется для того, чтобы получать данные текущего авторизованного пользователя
+в любом сервисе или контроллере без необходимости передавать его явно.
+*/
 
 @Service
 @RequiredArgsConstructor

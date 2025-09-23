@@ -2,6 +2,7 @@ package kg.isagulova.to_do_app.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "todos")
@@ -19,6 +20,9 @@ public class Todo {
     private String title;
     private String description;
     private boolean completed = false;
+
+    @Column(name = "due_date")
+    private LocalDate dueDate; // <-- новое поле
 
     @ManyToOne
     @JoinColumn(name = "user_id")
